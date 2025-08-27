@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Farmácia SaaS{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="h3 mb-4">
+                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                <small class="text-muted">Visão geral do sistema</small>
+            </h1>
+        </div>
+    </div>
+
+    <!-- Cards de Estatísticas -->
+    <div class="row g-4 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="card stats-card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title text-uppercase text-muted mb-2">Produtos Ativos</h6>
+                            <h2 class="text-primary mb-0">{{ total_produtos }}</h2>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-boxes fa-2x text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6">
+            <div class="card success-card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title text-uppercase text-muted mb-2">Clientes</h6>
+                            <h2 class="text-success mb-0">{{ total_clientes }}</h2>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-users fa-2x text-success"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6">
+            <div class="card warning-card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title text-uppercase text-muted mb-2">Vendas Hoje</h6>
+                            <h2 class="text-warning mb-0">{{ vendas_hoje }}</h2>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-shopping-cart fa-2x text-warning"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6">
+            <div class="card success-card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title text-uppercase text-muted mb-2">Vendas do Mês</h6>
+                            <h2 class="text-success mb-0">R$ {{ vendas_mes_total|floatformat:2 }}</h2>
+                            <small class="text-muted">{{ vendas_mes_quantidade }} vendas</small>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-chart-line fa-2x text-success"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Produtos com Estoque Baixo -->
+        <div class="col-xl-6">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                        Estoque Baixo
+                    </h5>
+                    <a href="{% url 'produtos:controle_estoque' %}" class="btn btn-sm btn-outline-primary">Ver Todos</a>
+                </div>
+                <div class="card-body">
+                    {% if produtos_estoque_baixo %}
+                        <div class="list-group list-group-flush">
+                            {% for produto in produtos_estoque_baixo %}
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">{{ produto.nome }}</h6>
+                                        <small class="text-muted">{{ produto.codigo_barras }}</small>
+                                    </div>
+                                    <span class="badge bg-warning rounded-pill">{{ produto.estoque_atual }} {{ produto.unidade_medida }}</span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted text-center py-3">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Todos os produtos estão com estoque adequado.
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Últimas Vendas -->
+        <div class="col-xl-6">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-shopping-cart text-primary me-2"></i>
+                        Últimas Vendas
+                    </h5>
+                    <a href="{% url 'vendas:lista_vendas' %}" class="btn btn-sm btn-outline-primary">Ver Todas</a>
+                </div>
+                <div class="card-body">
+                    {% if ultimas_vendas %}
+                        <div class="list-group list-group-flush">
+                            {% for venda in ultimas_vendas %}
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">#{{ venda.numero_venda }}</h6>
+                                        <small class="text-muted">{{ venda.cliente.username }} - {{ venda.data_venda|date:"d/m/Y H:i" }}</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="fw-bold">R$ {{ venda.total|floatformat:2 }}</span><br>
+                                        <small class="badge bg-{{ venda.status|yesno:'success,warning,danger' }} rounded-pill">{{ venda.get_status_display }}</small>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted text-center py-3">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Nenhuma venda encontrada.
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fluxo de Caixa Recente -->
+    {% if user.is_admin or user.is_funcionario %}
+        <div class="row g-4 mt-1">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-line text-info me-2"></i>
+                            Fluxo de Caixa Recente
+                        </h5>
+                        <a href="{% url 'financeiro:fluxo_caixa' %}" class="btn btn-sm btn-outline-primary">Ver Completo</a>
+                    </div>
+                    <div class="card-body">
+                        {% if fluxo_caixa_recente %}
+                            <div class="table-responsive">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Data</th>
+                                            <th>Descrição</th>
+                                            <th>Categoria</th>
+                                            <th class="text-end">Valor</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for item in fluxo_caixa_recente %}
+                                            <tr>
+                                                <td>{{ item.data_operacao|date:"d/m/Y H:i" }}</td>
+                                                <td>{{ item.descricao }}</td>
+                                                <td>
+                                                    <span class="badge bg-{{ item.tipo_operacao|yesno:'success,danger' }}">
+                                                        {{ item.get_categoria_display }}
+                                                    </span>
+                                                </td>
+                                                <td class="text-end">
+                                                    <span class="text-{{ item.tipo_operacao|yesno:'success,danger' }}">
+                                                        {{ item.tipo_operacao|yesno:'+,−' }}R$ {{ item.valor|floatformat:2 }}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <p class="text-muted text-center py-3">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Nenhuma movimentação financeira recente.
+                            </p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

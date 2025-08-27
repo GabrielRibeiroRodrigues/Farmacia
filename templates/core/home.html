@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-5">
+                <h1 class="display-4 mb-4">
+                    <i class="fas fa-pills text-primary me-3"></i>
+                    Farmácia SaaS
+                </h1>
+                <p class="lead text-muted">
+                    Sistema completo de gestão para farmácias com controle de estoque, vendas, delivery e muito mais.
+                </p>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-boxes fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Controle de Estoque</h5>
+                            <p class="card-text">Gestão completa de produtos, lotes, validades e movimentações de estoque.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-shopping-cart fa-3x text-success mb-3"></i>
+                            <h5 class="card-title">Sistema de Vendas</h5>
+                            <p class="card-text">PDV completo com emissão de notas fiscais e controle de receitas.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-truck fa-3x text-warning mb-3"></i>
+                            <h5 class="card-title">Delivery Online</h5>
+                            <p class="card-text">Sistema de pedidos online com controle de entregas e áreas de atendimento.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-chart-line fa-3x text-info mb-3"></i>
+                            <h5 class="card-title">Gestão Financeira</h5>
+                            <p class="card-text">Relatórios completos, fluxo de caixa e controle financeiro detalhado.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <h3 class="mb-4">Acesse o Sistema</h3>
+                <div class="d-grid gap-2 d-md-block">
+                    <a href="{% url 'core:login' %}" class="btn btn-primary btn-lg me-2">
+                        <i class="fas fa-sign-in-alt me-2"></i>Entrar
+                    </a>
+                    <a href="{% url 'core:register' %}" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>Criar Conta
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

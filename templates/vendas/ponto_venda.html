@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Ponto de Venda - Farmácia SaaS{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="h3 mb-4">
+                <i class="fas fa-cash-register me-2"></i>Ponto de Venda (PDV)
+                <small class="text-muted">Sistema de vendas integrado</small>
+            </h1>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Área de Produtos -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-search me-2"></i>Buscar Produtos
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-8">
+                            <input type="text" class="form-control" placeholder="Buscar por nome, código de barras..." id="buscarProduto">
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-primary w-100">
+                                <i class="fas fa-search me-2"></i>Buscar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Funcionalidade em desenvolvimento:</strong> Em breve você poderá buscar e adicionar produtos à venda.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carrinho de Vendas -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-shopping-cart me-2"></i>Itens da Venda
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center text-muted py-4">
+                        <i class="fas fa-shopping-cart fa-3x mb-3"></i>
+                        <p>Nenhum item adicionado</p>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="row">
+                        <div class="col-6">
+                            <strong>Subtotal:</strong>
+                        </div>
+                        <div class="col-6 text-end">
+                            R$ 0,00
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <strong>Desconto:</strong>
+                        </div>
+                        <div class="col-6 text-end">
+                            R$ 0,00
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <h5>Total:</h5>
+                        </div>
+                        <div class="col-6 text-end">
+                            <h5 class="text-success">R$ 0,00</h5>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-success" disabled>
+                            <i class="fas fa-check me-2"></i>Finalizar Venda
+                        </button>
+                        <button class="btn btn-outline-secondary" disabled>
+                            <i class="fas fa-times me-2"></i>Cancelar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
